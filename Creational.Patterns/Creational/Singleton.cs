@@ -1,15 +1,15 @@
 ﻿namespace Creational
 {
-    public class LazySingleton
+    public class Singelton
     {
-        private static LazySingleton? instance = null;
+        private static Singelton? instance = null;
 
-        private LazySingleton() { }
+        private Singelton() { }
 
-        public static LazySingleton GetInstance()
+        public static Singelton GetInstance()
         {
             if (instance is null)
-                instance = new LazySingleton();
+                instance = new Singelton();
 
             return instance;
         }
@@ -62,7 +62,7 @@
     }
 
     // Creates the Singleton instance during type initialization; GetInstance() returns the existing instance.
-    public class EagerSingleton
+    public sealed class EagerSingleton
     {
         private readonly static EagerSingleton instance = new();
 
@@ -71,18 +71,20 @@
 
         // Runtime waits until type initialization is required, then runs the static initialization before allowing that use to proceed.
         // Recommended -> personal choice
+
+        private EagerSingleton() { }
         static EagerSingleton() { }
 
         public static EagerSingleton GetInstance() => instance;
     }
 
     // Creates the Lazy<T> wrapper during type initialization; the actual Singleton instance is created on the first .Value access.
-    public class Singleton
+    public sealed class LazySingleton
     {
-        private static readonly Lazy<Singleton> _lazy = new(() =>  new Singleton());
+        private static readonly Lazy<LazySingleton> _lazy = new(() =>  new LazySingleton());
 
-        private Singleton() { }
+        private LazySingleton() { }
 
-        public static Singleton GetInstance() => _lazy.Value;
+        public static LazySingleton GetInstance() => _lazy.Value;
     }
 }

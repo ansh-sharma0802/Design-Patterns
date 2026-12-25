@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Behavioral.Patterns/" />
+  <Folder Name="/Behavioral.Patterns/">
+    <Project Path="Behavioral.Patterns/Behavioral/Behavioral.csproj" Id="a898a53a-22f9-43df-87b4-40124444cea5" />
+  </Folder>
   <Folder Name="/Creational.Patterns/">
     <Project Path="Creational.Patterns/Creational/Creational.csproj" Id="4d80e621-35b1-4f56-8815-9e26b0e094f4" />
   </Folder>
