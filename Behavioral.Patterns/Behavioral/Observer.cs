@@ -21,16 +21,10 @@
         public int Calories { get; private set; }
 
         private readonly HashSet<IFitnessDataObserver> _observers = [];
-        private readonly Lock _lock = new();
 
         public void NotifyObservers(FitnessDataSnapshot data)
         {
-            IFitnessDataObserver[] snapshot;
-
-            lock (_lock)
-            {
-                snapshot = _observers.ToArray();
-            }
+            IFitnessDataObserver[] snapshot = _observers.ToArray();
 
             foreach (var observer in snapshot)
             {
@@ -41,34 +35,23 @@
         {
             ArgumentNullException.ThrowIfNull(observer);
 
-            lock(_lock)
-            {
-                _observers.Add(observer);
-            }
+            _observers.Add(observer);
         }
 
         public void RemoveObserver(IFitnessDataObserver observer)
         {
             ArgumentNullException.ThrowIfNull(observer);
 
-            lock(_lock)
-            {
-                _observers.Remove(observer);
-            }
+            _observers.Remove(observer);
         }
 
         public void NewFitnessDataPushed(int steps, int activeMinutes, int calories)
         {
-            FitnessDataSnapshot data;
+            Steps = steps;
+            ActiveMinutes = activeMinutes;
+            Calories = calories;
 
-            lock (_lock)
-            {
-                Steps = steps;
-                ActiveMinutes = activeMinutes;
-                Calories = calories;
-
-                data = new FitnessDataSnapshot(Steps, ActiveMinutes, Calories);
-            }
+            FitnessDataSnapshot data = new(Steps, ActiveMinutes, Calories);
 
             NotifyObservers(data);
 
@@ -76,16 +59,11 @@
 
         public void DailyReset()
         {
-            FitnessDataSnapshot data;
+            Steps = 0;
+            ActiveMinutes = 0;
+            Calories = 0;
 
-            lock (_lock)
-            {
-                Steps = 0;
-                ActiveMinutes = 0;
-                Calories = 0;
-
-                data = new FitnessDataSnapshot(Steps, ActiveMinutes, Calories);
-            }
+            FitnessDataSnapshot data = new(Steps, ActiveMinutes, Calories);
 
             Console.WriteLine("FitnessData: Daily reset performed.");
             NotifyObservers(data);

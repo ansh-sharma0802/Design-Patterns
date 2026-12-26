@@ -110,28 +110,28 @@
 
     class ChainOfResponsibility
     {
-        public static void Main()
-        {
-            // Create handlers
-            IRequestHandler auth = new AuthHandler();
-            IRequestHandler authorization = new AuthorizationHandler();
-            IRequestHandler rateLimit = new RateLimitHandler();
-            IRequestHandler validation = new ValidationHandler();
-            IRequestHandler businessLogic = new BusinessLogicHandler();
+        //public static void Main()
+        //{
+        //    // Create handlers
+        //    IRequestHandler auth = new AuthHandler();
+        //    IRequestHandler authorization = new AuthorizationHandler();
+        //    IRequestHandler rateLimit = new RateLimitHandler();
+        //    IRequestHandler validation = new ValidationHandler();
+        //    IRequestHandler businessLogic = new BusinessLogicHandler();
 
-            // Build the chain
-            auth.SetNext(authorization);
-            authorization.SetNext(rateLimit);
-            rateLimit.SetNext(validation);
-            validation.SetNext(businessLogic);
+        //    // Build the chain
+        //    auth.SetNext(authorization);
+        //    authorization.SetNext(rateLimit);
+        //    rateLimit.SetNext(validation);
+        //    validation.SetNext(businessLogic);
 
-            // Send a request through the chain
-            Request request = new("john", "ADMIN", 10, "{ \"data\": \"valid\" }");
-            auth.Handle(request);
+        //    // Send a request through the chain
+        //    Request request = new("john", "ADMIN", 10, "{ \"data\": \"valid\" }");
+        //    auth.Handle(request);
 
-            Console.WriteLine("--- Trying an invalid request ---");
-            Request badRequest = new(null, "USER", 150, "");
-            auth.Handle(badRequest);
-        }
+        //    Console.WriteLine("--- Trying an invalid request ---");
+        //    Request badRequest = new(null, "USER", 150, "");
+        //    auth.Handle(badRequest);
+        //}
     }
 }
